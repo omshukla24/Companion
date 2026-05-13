@@ -1,12 +1,18 @@
-# Companion - Multi-Agent Healthcare Platform
+# 🏥 Companion - Multi-Agent Healthcare Platform
 
-**Companion** is a culturally-aware multi-agent healthcare support system designed to bridge the massive gap between the clinical diagnosis and the home recovery environment. It operates natively on the Prompt Opinion platform using an Agent-to-Agent (A2A) architecture.
+![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
+![Platform: Prompt Opinion](https://img.shields.io/badge/Platform-Prompt_Opinion-purple.svg)
+![Architecture: Multi-Agent](https://img.shields.io/badge/Architecture-A2A_Multi--Agent-green.svg)
 
-## Overview
+**Companion** is a culturally-aware multi-agent healthcare support system designed to bridge the massive gap between clinical diagnosis and the home recovery environment. It operates natively on the Prompt Opinion platform using an Agent-to-Agent (A2A) architecture.
+
+## 📖 Overview
 
 Most healthcare systems focus entirely on diagnosis. Companion focuses on the emotional, logistical, and cultural chaos that happens *after* the appointment ends. By utilizing 5 specialized micro-agents instead of a monolithic chatbot, the platform achieves high reliability, specific medical formatting, and deep cultural localization (such as Indian vegetarian dietary tracking and family-centric caregiving logistics).
 
-## System Architecture
+---
+
+## 🏗️ System Architecture & Workflow
 
 The platform utilizes Prompt Opinion's native Workspace and Patient Scopes to propagate context between 5 distinct agents.
 
@@ -31,28 +37,47 @@ graph TD
     style CC fill:#2ecc71,stroke:#27ae60,color:#fff
 ```
 
-## The Agents
+---
 
-### 1. Symptom Companion
-Triages unstructured, sensitive symptoms and outputs a structured clinical brief for doctors, recommending the correct medical specialty.
+## 🤖 The 5-Agent Suite
 
-### 2. Report Decoder
-Parses raw OCR data from dense medical reports (MRI, labs, pathology). It bypasses frightening jargon to extract key findings, highlighting both good news and mildly concerning results safely.
+| Agent Name | Primary Role | Inputs Handled | Key Output |
+|:---|:---|:---|:---|
+| **Symptom Companion** | Clinical Triage | Vague, unstructured, or sensitive physical symptoms. | Structured clinical brief and specialist routing recommendation. |
+| **Report Decoder** | Medical Translation | Raw OCR text from dense MRI, pathology, and lab reports. | Plain-English summary of key findings, highlighting good news vs. concerns. |
+| **Decision Companion** | Surgical Comparison | Diagnoses and confusing/conflicting doctor recommendations. | Objective comparison of treatment options (e.g., Laser vs. Open Wound) including pros, cons, and recovery times. |
+| **Recovery Coach** | Day-by-Day Healing | Post-op patient anxiety, cultural diet preferences (e.g., UP Indian Vegetarian). | Hyper-localized 14-day recovery plan, specialized diet, and psychological buffering. |
+| **Caregiver Companion** | Family Logistics | Caregiver stress, physical dressing change duties. | Logistical meal-prep (e.g., pressure cooker mechanics), pain-management strategies, and caregiver self-care protocols. |
 
-### 3. Decision Companion
-Objectively compares complex treatment options (e.g., Conservative Management vs. Surgical Excision). It breaks down pros, cons, and realistic recovery timelines to aid in patient consent.
+---
 
-### 4. Recovery Coach
-Provides a highly localized, culturally specific 14-day recovery plan. It acts as a psychological buffer against internet-induced anxiety and generates region-specific dietary plans calibrated to the exact healing trajectory.
+## ⚙️ Technical Specifications & Stack
 
-### 5. Caregiver Companion
-Supports the family member who is performing the physical care work. It provides logistical meal-prep instructions, pain-management strategies before dressing changes, and self-care reminders.
+| Technology / Concept | Implementation Details |
+|:---|:---|
+| **Platform** | Natively hosted and orchestrated on **Prompt Opinion**. |
+| **LLM Engine** | **gpt-4o-mini** (via GitHub Models) for blazing-fast inference and high rate-limit stability. |
+| **Architecture** | **A2A (Agent-to-Agent)** framework utilizing Prompt Opinion's Patient Scope. |
+| **Context Propagation** | **SHARP / FHIR** extensions ensuring memory persists across all 5 agents. |
+| **Prompt Engineering** | Strict **Markdown** schemas. (Complex JSON schemas were intentionally deprecated to eliminate token looping and hallucination on free-tier access). |
+| **Data Ingestion** | **OCR Pipeline Workaround** implemented to bypass native PDF parsing limitations, allowing for processing of 13+ page diagnostic bundles. |
 
-## Technical Configuration
-- **Platform:** Prompt Opinion
-- **LLM Engine:** gpt-4o-mini (via GitHub Models)
-- **Formatting:** Strict Markdown schemas configured to prevent token-looping and bypass free-tier rate limits.
-- **Data Integration:** Raw OCR text injection to bypass native PDF parsing limitations.
+---
 
-## Repository Structure
-The core intelligence of Companion resides in its system prompt architecture. The exact prompt schemas used to configure the 5 agents on the Prompt Opinion platform are documented in the `system-prompts` directory of this repository.
+## 📁 Repository Structure
+
+Because Companion was built natively on the Prompt Opinion platform, the core intelligence of the application resides in its system prompt architecture rather than a traditional codebase. 
+
+The exact prompt schemas, behavioral rules, and formatting instructions used to configure the 5 agents are fully documented and open-sourced in this repository.
+
+*   📂 `system-prompts/`
+    *   📄 `1_Symptom_Companion.md`
+    *   📄 `2_Report_Decoder.md`
+    *   📄 `3_Decision_Companion.md`
+    *   📄 `4_Recovery_Coach.md`
+    *   📄 `5_Caregiver_Companion.md`
+
+---
+
+## 🔒 Safety & Data Privacy Note
+During testing and hackathon demonstration, real-world clinical data was utilized. However, all Protected Health Information (PHI) including Patient IDs, Registration Numbers, and explicit dates were rigorously redacted and de-identified prior to input to maintain strict adherence to HIPAA and Hackathon data integrity guidelines.
